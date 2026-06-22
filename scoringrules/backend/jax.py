@@ -20,7 +20,6 @@ Dtype = tp.TypeVar("Dtype")
 
 
 class JaxBackend(ArrayBackend):
-    """Jax backend."""
 
     name = "jax"
 
@@ -76,7 +75,7 @@ class JaxBackend(ArrayBackend):
         axis: int | tuple[int, ...] | None,
         keepdims: bool = False,
     ) -> "Array":
-        return jnp.max(x, axis=axis, keepdims=keepdims)
+        pass
 
     def moveaxis(
         self,
@@ -96,7 +95,7 @@ class JaxBackend(ArrayBackend):
         dtype: Dtype | None = None,
         keepdims: bool = False,
     ) -> "Array":
-        return jnp.sum(x, axis=axis, dtype=dtype, keepdims=keepdims)
+        pass
 
     def cumsum(
         self,
@@ -177,7 +176,7 @@ class JaxBackend(ArrayBackend):
         axis: int | tuple[int, ...] | None = None,
         keepdims: bool = False,
     ) -> "Array":
-        return jnp.any(x, axis=axis, keepdims=keepdims)
+        pass
 
     def all(
         self,
@@ -187,7 +186,7 @@ class JaxBackend(ArrayBackend):
         axis: int | tuple[int, ...] | None = None,
         keepdims: bool = False,
     ) -> "Array":
-        return jnp.all(x, axis=axis, keepdims=keepdims)
+        pass
 
     def argsort(
         self,
@@ -254,7 +253,7 @@ class JaxBackend(ArrayBackend):
         return jsp.special.gammainc(x, y)
 
     def gammalinc(self, x: "Array", y: "Array") -> "Array":
-        return jsp.special.gammainc(x, y) * jsp.special.gamma(x)
+        pass
 
     def gammauinc(self, x: "Array", y: "Array") -> "Array":
         return jsp.special.gammaincc(x, y) * jsp.special.gamma(x)
@@ -263,7 +262,6 @@ class JaxBackend(ArrayBackend):
         return jsp.special.factorial(n)
 
     def hypergeometric(self, a: "Array", b: "Array", c: "Array", z: "Array"):
-        # return jsp.special.hyp2f1(a, b, c, z)
         raise NotImplementedError
 
     def comb(self, n: "ArrayLike", k: "ArrayLike") -> "ArrayLike":
@@ -272,7 +270,6 @@ class JaxBackend(ArrayBackend):
         )
 
     def expi(self, x: "Array") -> "Array":
-        # error when passing scalars, even with scalar Array
         if x.ndim == 0:
             return jsp.special.expi(jnp.asarray([x]))[0]
         return jsp.special.expi(x)
@@ -284,7 +281,7 @@ class JaxBackend(ArrayBackend):
         return x.size
 
     def indices(self, dimensions: tuple) -> "Array":
-        return jnp.indices(dimensions)
+        pass
 
     def gather(self, x: "Array", ind: "Array", axis: int) -> "Array":
         return jnp.take_along_axis(x, ind, axis=axis)

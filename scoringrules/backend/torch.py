@@ -14,7 +14,6 @@ Dtype = tp.TypeVar("Dtype")
 
 
 class TorchBackend(ArrayBackend):
-    """Torch backend."""
 
     name = "torch"
 
@@ -32,7 +31,6 @@ class TorchBackend(ArrayBackend):
         *,
         dtype: Dtype | None = None,
     ) -> "Tensor":
-        # torch.asarray(obj) would cancel gradients!
         return torch.as_tensor(obj, dtype=dtype)
 
     def broadcast_arrays(self, *arrays: "Tensor") -> tuple["Tensor", ...]:
@@ -77,7 +75,7 @@ class TorchBackend(ArrayBackend):
         axis: int | tuple[int, ...] | None,
         keepdims: bool = False,
     ) -> "Tensor":
-        return torch.max(x, axis=axis, keepdim=keepdims)[0]
+        pass
 
     def moveaxis(
         self,
@@ -96,7 +94,7 @@ class TorchBackend(ArrayBackend):
         *,
         keepdims: bool = False,
     ) -> "Tensor":
-        return torch.sum(x, axis=axis, keepdim=keepdims)
+        pass
 
     def cumsum(
         self,
@@ -188,7 +186,7 @@ class TorchBackend(ArrayBackend):
         axis: int | tuple[int, ...] | None = None,
         keepdims: bool = False,
     ) -> "Tensor":
-        return torch.any(x, dim=axis, keepdim=keepdims)
+        pass
 
     def all(
         self,
@@ -198,10 +196,7 @@ class TorchBackend(ArrayBackend):
         axis: int | tuple[int, ...] | None = None,
         keepdims: bool = False,
     ) -> "Tensor":
-        if axis is None:
-            return torch.all(x)
-        else:
-            return torch.all(x, dim=axis, keepdim=keepdims)
+        pass
 
     def argsort(
         self,
@@ -272,7 +267,7 @@ class TorchBackend(ArrayBackend):
         return torch.special.gammainc(x, y)
 
     def gammalinc(self, x: "Tensor", y: "Tensor") -> "Tensor":
-        return torch.special.gammainc(x, y) * torch.exp(torch.lgamma(x))
+        pass
 
     def gammauinc(self, x: "Tensor", y: "Tensor") -> "Tensor":
         return torch.special.gammaincc(x, y) * torch.exp(torch.lgamma(x))
@@ -300,13 +295,7 @@ class TorchBackend(ArrayBackend):
         return x.numel()
 
     def indices(self, dimensions: tuple) -> "Tensor":
-        ranges = [self.arange(s) for s in dimensions]
-        if ranges == []:
-            indices = self.asarray(ranges)
-        else:
-            index_grids = torch.meshgrid(*ranges, indexing="ij")
-            indices = torch.stack(index_grids)
-        return indices
+        pass
 
     def gather(self, x: "Tensor", ind: "Tensor", axis: int) -> "Tensor":
         return torch.gather(x, index=ind, dim=axis)

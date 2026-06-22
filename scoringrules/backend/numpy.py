@@ -27,7 +27,6 @@ Dtype = tp.TypeVar("Dtype")
 
 
 class NumpyBackend(ArrayBackend):
-    """Numpy backend."""
 
     name = "numpy"
 
@@ -76,7 +75,7 @@ class NumpyBackend(ArrayBackend):
         axis: int | tuple[int, ...] | None,
         keepdims: bool = False,
     ) -> "NDArray":
-        return np.max(x, axis=axis, keepdims=keepdims)
+        pass
 
     def moveaxis(
         self,
@@ -96,7 +95,7 @@ class NumpyBackend(ArrayBackend):
         dtype: Dtype | None = None,
         keepdims: bool = False,
     ) -> "NDArray":
-        return np.sum(x, axis=axis, dtype=dtype, keepdims=keepdims)
+        pass
 
     def cumsum(
         self,
@@ -181,7 +180,7 @@ class NumpyBackend(ArrayBackend):
         axis: int | tuple[int, ...] | None = None,
         keepdims: bool = False,
     ) -> "NDArray":
-        return np.any(x, axis=axis, keepdims=keepdims)
+        pass
 
     def all(
         self,
@@ -191,7 +190,7 @@ class NumpyBackend(ArrayBackend):
         axis: int | tuple[int, ...] | None = None,
         keepdims: bool = False,
     ) -> "NDArray":
-        return np.all(x, axis=axis, keepdims=keepdims)
+        pass
 
     def argsort(
         self,
@@ -255,7 +254,7 @@ class NumpyBackend(ArrayBackend):
         return gammainc(x, y)
 
     def gammalinc(self, x: "NDArray", y: "NDArray") -> "NDArray":
-        return gammainc(x, y) * gamma(x)
+        pass
 
     def gammauinc(self, x: "NDArray", y: "NDArray") -> "NDArray":
         return gammaincc(x, y) * gamma(x)
@@ -281,7 +280,7 @@ class NumpyBackend(ArrayBackend):
         return x.size
 
     def indices(self, dimensions: tuple) -> "NDArray":
-        return np.indices(dimensions)
+        pass
 
     def gather(self, x: "NDArray", ind: "NDArray", axis: int) -> "NDArray":
         return np.take_along_axis(x, ind, axis=axis)
@@ -303,6 +302,5 @@ class NumpyBackend(ArrayBackend):
 
 
 class NumbaBackend(NumpyBackend):
-    """Numba backend."""
 
     name = "numba"

@@ -102,7 +102,6 @@ def univariate_weight_check(ens_w, fct, m_axis, backend=None):
             )
         if B.any(ens_w < 0):
             raise ValueError("`ens_w` contains negative entries")
-        # renormalise weights so that they sum to one across the ensemble members
         ens_w = ens_w / B.sum(ens_w, axis=-1, keepdims=True)
     return ens_w
 
@@ -121,7 +120,6 @@ def multivariate_weight_check(ens_w, fct, m_axis, backend=None):
             )
         if B.any(ens_w < 0):
             raise ValueError("`ens_w` contains negative entries")
-        # renormalise weights so that they sum to one across the ensemble members
         ens_w = ens_w / B.sum(ens_w, axis=-1, keepdims=True)
     return ens_w
 
@@ -143,7 +141,7 @@ def uv_weighted_score_weights(
     if w_func is None:
 
         def w_func(x):
-            return ((a <= x) & (x <= b)) * 1.0
+            pass
 
     obs_w, fct_w = map(w_func, (obs, fct))
     obs_w, fct_w = map(B.asarray, (obs_w, fct_w))
@@ -161,7 +159,7 @@ def uv_weighted_score_chain(
         a, b, obs, fct = map(B.asarray, (a, b, obs, fct))
 
         def v_func(x):
-            return B.minimum(B.maximum(x, a), b)
+            pass
 
     obs, fct = map(v_func, (obs, fct))
     return obs, fct
@@ -204,10 +202,7 @@ def univariate_sort_ens(
 
 
 def nan_policy_check(nan_policy: str) -> None:
-    """Validate the nan_policy argument."""
-    valid = ("propagate", "omit", "raise")
-    if nan_policy not in valid:
-        raise ValueError(f"Invalid nan_policy '{nan_policy}'. Must be one of {valid}.")
+    pass
 
 
 def apply_nan_policy_ens_uv(
@@ -239,9 +234,6 @@ def apply_nan_policy_ens_uv(
     B = backends.active if backend is None else backends[backend]
 
     if ens_w is not None:
-        # align the ensemble axis with the (already permuted) forecasts — whose
-        # ensemble axis is last — and cast to float so isnan works on integer
-        # weights. Doing this here means the axis is moved exactly once.
         ens_w = B.moveaxis(B.asarray(ens_w, dtype=fct.dtype), m_axis, -1)
 
     if nan_policy == "propagate":
@@ -264,8 +256,6 @@ def apply_nan_policy_ens_uv(
             raise NotImplementedError(
                 f"NaN handling with nan_policy='omit' is not implemented for estimator '{estimator}'."
             )
-        # zero only the NaN forecast values; zero-weighted members never
-        # contribute, so their (now 0.0) value does not affect the score.
         fct = B.where(B.isnan(fct), B.asarray(0.0), fct)
         if ens_w is None:
             ens_w = B.asarray(~nan_mask, dtype=fct.dtype)
@@ -279,32 +269,7 @@ def apply_nan_policy_ens_uv(
 
 
 def apply_nan_policy_ens_mv(obs, fct, nan_policy="propagate", backend=None):
-    """Apply NaN policy to multivariate ensemble forecasts (fct shape: ..., M, D).
-
-    A NaN in any variable of an ensemble member marks the entire member as invalid.
-
-    For 'propagate': no-op, returns (obs, fct, None).
-    For 'raise': raises ValueError if any NaN in fct or obs.
-    For 'omit': returns (obs, fct_zeroed, nan_mask) where nan_mask has shape
-    (..., M) — True for invalid members — and NaN members are replaced with 0.0.
-    """
-    B = backends.active if backend is None else backends[backend]
-
-    if nan_policy == "raise":
-        if B.any(B.isnan(fct)) or B.any(B.isnan(obs)):
-            raise ValueError(
-                "NaN values encountered in input. "
-                "Use nan_policy='propagate' or nan_policy='omit' to handle NaN values."
-            )
-        return obs, fct, None
-
-    if nan_policy == "omit":
-        nan_mask = B.any(B.isnan(fct), axis=-1)  # shape (..., M)
-        fct = B.where(nan_mask[..., None], B.asarray(0.0), fct)
-        return obs, fct, nan_mask
-
-    # propagate
-    return obs, fct, None
+    pass
 
 
 def lazy_gufunc_wrapper_uv(func):
@@ -316,12 +281,7 @@ def lazy_gufunc_wrapper_uv(func):
     """
 
     def wrapper(*args):
-        out = np.empty_like(args[0])
-        func(*args, out)
-        if out.shape == ():
-            return out.item()
-        else:
-            return out
+        pass
 
     return wrapper
 
@@ -336,11 +296,6 @@ def lazy_gufunc_wrapper_mv(func):
     """
 
     def wrapper(*args):
-        out = np.empty_like(args[0][..., 0])
-        func(*args, out)
-        if out.shape == ():
-            return out.item()
-        else:
-            return out
+        pass
 
     return wrapper

@@ -108,12 +108,7 @@ def _deprecated_alias(new_func, old_func_name, remove_version):
 
     @functools.wraps(new_func)
     def wrapper(*args, **kwargs):
-        warnings.warn(
-            f"{old_func_name} is deprecated and will be removed in {remove_version}. "
-            f"Use {new_func.__name__} instead.",
-            DeprecationWarning,
-        )
-        return new_func(*args, **kwargs)
+        pass
 
     return wrapper
 

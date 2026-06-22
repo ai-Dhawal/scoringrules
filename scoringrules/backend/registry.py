@@ -25,7 +25,6 @@ except ImportError:
 
 
 class BackendsRegistry(dict[str, ArrayBackend]):
-    """A dict-like container of registered backends."""
 
     def __init__(self):
         self.register_backend("numpy")
@@ -36,12 +35,7 @@ class BackendsRegistry(dict[str, ArrayBackend]):
 
     @property
     def available_backends(self):
-        """Find if a backend library is available without importing it."""
-        avail_backends = []
-        for b in _ALL_BACKENDS_MAP:
-            if find_spec(b) is not None:
-                avail_backends.append(b)
-        return avail_backends
+        pass
 
     def register_backend(self, backend_name: "Backend"):
         """Register a backend. Currently supported backends are numpy, numba, jax, and torch."""
@@ -62,16 +56,14 @@ class BackendsRegistry(dict[str, ArrayBackend]):
             return super().__getitem__(__key)
 
     def set_active(self, backend: str):
-        self._active = backend
+        pass
 
     @property
     def active(self) -> ArrayBackend:
-        return self[self._active]
+        pass
 
 
 class BackendNotAvailable(Exception):
-    """Raised if a backend library cannot be imported."""
 
 
 class BackendNotRegistered(Exception):
-    """Raised if a backend is not found in `BackendsRegistry`."""

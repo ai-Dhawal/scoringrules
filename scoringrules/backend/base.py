@@ -9,7 +9,6 @@ Dtype = tp.TypeVar("Dtype")
 
 
 class ArrayBackend(abc.ABC):
-    """The abstract class for array backends."""
 
     name: str
     e: float = 2.718281828459045
